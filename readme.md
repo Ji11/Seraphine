@@ -22,21 +22,16 @@
 ### 或通过本地构建
 下载项目源码 `zip` 压缩包解压至文件夹或通过 `git`
 ```shell
-git clone https://github.com/Zzaphkiel/Seraphine.git
+git clone https://github.com/Ji11/Seraphine.git
 cd Seraphine
 ```
-创建并激活新的 conda 环境
+本项目使用 [uv](https://docs.astral.sh/uv/) 管理依赖，安装方法见 [uv 官方文档](https://docs.astral.sh/uv/getting-started/installation/)，安装依赖
 ```shell
-conda create -n seraphine python=3.8
-conda activate seraphine
-```
-安装依赖
-```shell
-pip install -r requirements.txt
+uv sync
 ```
 运行 `main.py` 开始使用
 ```shell
-python main.py
+uv run python main.py
 ```
 ### 卸载 Seraphine 😑
 删除 Seraphine 所在文件夹并删除 `%AppData%/Seraphine` 文件夹即可。
@@ -101,19 +96,15 @@ Seraphine 提供的战绩查询相关功能的数据均是由英雄联盟客户�
 如果您有功能上的添加或修改建议，也非常欢迎提出 issue 进行讨论！[PR](https://github.com/Zzaphkiel/Seraphine/pulls) 也大欢迎！
 
 ## 您也可以自己打包可执行文件 📂
-在 `seraphine` 虚拟环境下安装 `Pyinstaller`，并确认环境支持 `7z` 命令
-```shell
-pip install pyinstaller==5.13
-```
-执行项目中 `make.ps1` 脚本，通过 `-dest` 参数传入目标文件夹
+`uv sync` 安装的依赖中已包含打包所需的 `pyinstaller`，确认环境支持 `7z` 命令后，执行项目中 `make.ps1` 脚本，通过 `-dest` 参数传入目标文件夹
 ``` shell
-.\make -dest .
+uv run pwsh .\make.ps1 -dest .
 ```
 或直接使用默认值，其为当前目录 `.`
 ``` shell
-.\make
+uv run pwsh .\make.ps1
 ```
-命令结束后在目标文件夹获得 `Seraphine.7z`。
+命令结束后在目标文件夹获得 `Seraphine.7z`。未安装 PowerShell 7 时，将命令中的 `pwsh` 换成 `powershell` 即可。
 
 ## Riot 声明 📢
 Seraphine is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc

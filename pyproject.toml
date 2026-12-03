@@ -17,5 +17,8 @@ dependencies = [
     "async-lru==2.0.4",
 ]
 
+[dependency-groups]
+dev = ["pyinstaller==5.13", "setuptools<82"]
+
 [tool.uv]
 package = false
