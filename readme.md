@@ -8,7 +8,7 @@
 
 <div align="center">
 
-  [![License](https://img.shields.io/github/license/Zzaphkiel/Seraphine?style=flat&label=License)](https://github.com/Zzaphkiel/Seraphine/blob/main/LICENSE)
+  [![License](https://img.shields.io/github/license/Ji11/Seraphine?style=flat&label=License)](https://github.com/Ji11/Seraphine/blob/main/LICENSE)
   [![Forks](https://img.shields.io/github/forks/Zzaphkiel/Seraphine?style=flat&label=Forks)](https://github.com/Zzaphkiel/Seraphine/forks)
   [![Stars](https://img.shields.io/github/stars/Zzaphkiel/Seraphine?style=flat&label=Stars)](https://github.com/Zzaphkiel/Seraphine/stargazers)
   [![Downloads](https://img.shields.io/github/downloads/Zzaphkiel/Seraphine/total?style=flat&label=Downloads)](https://github.com/Zzaphkiel/Seraphine/releases)
@@ -17,7 +17,7 @@
 
 ## 快速上手 🤗
 ### 直接使用打包好的程序
-点击[这里](https://github.com/Zzaphkiel/Seraphine/releases/latest)进入发布页面，在下方找到资源中的 `Seraphine.7z`，点击下载并解压至文件夹中，双击运行其中的 `Seraphine.exe` 即可。
+点击[这里](https://github.com/Ji11/Seraphine/releases/latest)进入发布页面，在下方找到资源中的 `Seraphine.7z`，点击下载并解压至文件夹中，双击运行其中的 `Seraphine.exe` 即可。
 
 ### 或通过本地构建
 下载项目源码 `zip` 压缩包解压至文件夹或通过 `git`
@@ -91,9 +91,9 @@ Seraphine 提供的战绩查询相关功能的数据均是由英雄联盟客户�
 
 
 ## 帮助我们改进 Seraphine 😘
-在您的使用过程中，如果遇到程序的任何 BUG 或不符合预期的行为，欢迎提出 [issue](https://github.com/Zzaphkiel/Seraphine/issues)。发布 issue 时请按照模板填写。**发布新 issue 前请先善用搜索功能，看看之前是否讨论过相关或类似的问题！**
+在您的使用过程中，如果遇到程序的任何 BUG 或不符合预期的行为，欢迎提出 [issue](https://github.com/Ji11/Seraphine/issues)。发布 issue 时请按照模板填写。**发布新 issue 前请先善用搜索功能，看看之前是否讨论过相关或类似的问题！**
 
-如果您有功能上的添加或修改建议，也非常欢迎提出 issue 进行讨论！[PR](https://github.com/Zzaphkiel/Seraphine/pulls) 也大欢迎！
+如果您有功能上的添加或修改建议，也非常欢迎提出 issue 进行讨论！[PR](https://github.com/Ji11/Seraphine/pulls) 也大欢迎！
 
 ## 您也可以自己打包可执行文件 📂
 `uv sync` 安装的依赖中已包含打包所需的 `pyinstaller`，确认环境支持 `7z` 命令后，执行项目中 `make.ps1` 脚本，通过 `-dest` 参数传入目标文件夹
@@ -185,5 +185,5 @@ Seraphine is not endorsed by Riot Games and does not reflect the views or opinio
   
 
 ## 许可证 ⚖️
-- 对于非商用行为，Seraphine 使用 [GPLv3](https://github.com/Zzaphkiel/Seraphine/blob/main/LICENSE) 许可证。
+- 对于非商用行为，Seraphine 使用 [GPLv3](https://github.com/Ji11/Seraphine/blob/main/LICENSE) 许可证。
 - 禁止一切针对代码以及二进制文件的商用行为。

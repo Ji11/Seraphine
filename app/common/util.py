@@ -21,11 +21,8 @@ TAG = "Util"
 
 
 class Github:
-    def __init__(self, user="Zzaphkiel", repositories="Seraphine"):
-        self.githubApi = "http://api.github.com"
-        self.giteeApi = "http://gitee.com/api"
-
-        self.proxyApi = 'https://ghproxy.net'
+    def __init__(self, user="Ji11", repositories="Seraphine"):
+        self.githubApi = "https://api.github.com"
 
         self.user = user
         self.repositories = repositories
@@ -48,10 +45,15 @@ class Github:
         """
         info = self.getReleasesInfo()
 
+        tag = info.get("tag_name")
+        if tag is None:
+            # 仓库还没有任何 Release 时视为无更新
+            return None
+
         ver_info = self.__get_ver_info()
         info["forbidden"] = ver_info.get("forbidden", False)
 
-        if info.get("tag_name")[1:] != VERSION:
+        if tag[1:] != VERSION:
             return info
         return None
 

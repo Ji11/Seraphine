@@ -185,8 +185,8 @@ YEAR = 2023
 AUTHOR = "Zzaphkiel"
 VERSION = "1.1.4"
 BETA = None
-FEEDBACK_URL = "https://github.com/Zzaphkiel/Seraphine/issues?q=is%3Aissue"
-GITHUB_URL = "https://github.com/Zzaphkiel/Seraphine"
+FEEDBACK_URL = "https://github.com/Ji11/Seraphine/issues?q=is%3Aissue"
+GITHUB_URL = "https://github.com/Ji11/Seraphine"
 LOCAL_PATH = f"{os.getenv('APPDATA')}\\Seraphine"
 
 cfg = Config()
