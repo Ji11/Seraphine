@@ -9,7 +9,6 @@ class Icon(FluentIconBase, Enum):
     GAME = 'Game'
     SEARCH = 'Search'
     FOLDER = 'Folder'
-    DESKTOPRIGHT = 'DesktopRight'
     BRUSH = 'Brush'
     PALETTE = 'Palette'
     CIRCLERIGHT = 'CircleRight'
@@ -24,7 +23,6 @@ class Icon(FluentIconBase, Enum):
     COPY = 'Copy'
     COMMENT = 'Comment'
     VIDEO_PERSON = 'VideoPerson'
-    PERSON_BOARD = 'PersonBoard'
     CERTIFICATE = 'Certificate'
     PERSONAVAILABLE = 'PersonAvailable'
     STAROFF = 'StarOff'
@@ -40,17 +38,14 @@ class Icon(FluentIconBase, Enum):
     CHECK = 'Check'
     EXIT = 'Exit'
     LOCK = 'Lock'
-    TEAM = 'Team'
     SETTING = 'Setting'
     FILTER = 'Filter'
     UPDATE = 'Update'
     CONNECTION = "Connection"
-    PAGE = 'Page'
     ARROWCIRCLE = 'ArrowCircle'
     SCALEFIT = 'ScaleFit'
     LOG = 'Log'
     ALERT = 'Alert'
-    CIRCLE = 'Circle'
     PLANE = 'Plane'
     APPLIST = 'AppList'
     SQUARECROSS = "SquareCross"
@@ -61,9 +56,7 @@ class Icon(FluentIconBase, Enum):
     DOCUMENT = 'Document'
     ARROWREPEAT = "ArrowRepeat"
     QUESTION_CIRCLE = 'QuestionCircle'
-    LEFTARROW = 'LeftArrow'
     WINDOW = "Window"
-    ERASER = "Eraser"
     ATTACHTEXT = "AttachText"
     TEXTCOLOR = "TextColor"
     SNOOZE = "Snooze"

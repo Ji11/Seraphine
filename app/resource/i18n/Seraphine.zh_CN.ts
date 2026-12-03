@@ -1613,29 +1613,6 @@ If champions set by lane are not available, default settings will be used.</sour
     </message>
 </context>
 <context>
-    <name>ModeFilterWidget</name>
-    <message>
-        <location filename="../../components/mode_filter_widget.py" line="20"/>
-        <source>Ranked solo</source>
-        <translation>单 / 双排</translation>
-    </message>
-    <message>
-        <location filename="../../components/mode_filter_widget.py" line="21"/>
-        <source>Ranked Flex</source>
-        <translation>灵活排位</translation>
-    </message>
-    <message>
-        <location filename="../../components/mode_filter_widget.py" line="22"/>
-        <source>Normal</source>
-        <translation>匹配模式</translation>
-    </message>
-    <message>
-        <location filename="../../components/mode_filter_widget.py" line="23"/>
-        <source>A.R.A.M.</source>
-        <translation>极地大乱斗</translation>
-    </message>
-</context>
-<context>
     <name>MultiChampionSelectMsgBox</name>
     <message>
         <location filename="../../components/message_box.py" line="351"/>

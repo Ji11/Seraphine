@@ -13,7 +13,6 @@ from app.common.signals import signalBus
 
 class StyleSheet(StyleSheetBase, Enum):
     SETTING_INTERFACE = 'setting_interface'
-    MAIN_WINDOW = 'main_window'
     CAREER_INTERFACE = 'career_interface'
     START_INTERFACE = 'start_interface'
     SEARCH_INTERFACE = 'search_interface'
