@@ -12,21 +12,20 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
       - name: Install dependencies
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.8'
-          cache: 'pip'
+        run: uv sync --locked
       - name: Pack Seraphine
+        shell: pwsh
         run: |
-          pip install -r requirements.txt
-          pip install pyinstaller==5.13
-          .\make.ps1
-          echo "SUCCESS=true" >> $GITHUB_ENV
+          uv run pwsh -File .\make.ps1
+          if (-not (Test-Path .\Seraphine.7z)) {
+            throw "Pack failed: Seraphine.7z not found"
+          }
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
-        if: ${{ env.SUCCESS }} == 'true'
+        uses: actions/upload-artifact@v7
         with:
           name: Seraphine
           path: .\Seraphine.7z
@@ -34,21 +33,23 @@ jobs:
   release:
     needs: build-seraphine
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
     - name: Setup environment variables
       run: |
         export VERSION_CHANGED_COMMIT_HASH=$(git blame app/common/config.py --root -l | grep -Po "([\w]+) (?=\(.*\) VERSION = )")
         export HEAD_COMMIT_HASH=$(git log -1 --format='%H')
-        export UPDATED=$(python -c "import os; UPDATED = 'true' if os.environ['HEAD_COMMIT_HASH'].strip() == os.environ['VERSION_CHANGED_COMMIT_HASH'].strip() else 'false'; print(UPDATED)")
+        export UPDATED=$(python3 -c "import os; UPDATED = 'true' if os.environ['HEAD_COMMIT_HASH'].strip() == os.environ['VERSION_CHANGED_COMMIT_HASH'].strip() else 'false'; print(UPDATED)")
         export VERSION=$(cat app/common/config.py | grep -Po "(?<=VERSION = \")(.*[^\"])")
         echo "VERSION=v$VERSION" >> $GITHUB_ENV
         echo "UPDATED=$UPDATED" >> $GITHUB_ENV
     - name: Download artifact
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v8
       if: env.UPDATED == 'true'
       with:
         name: Seraphine
@@ -62,14 +63,3 @@ jobs:
         token: ${{ secrets.GITHUB_TOKEN }}
         replacesArtifacts: false
         artifacts: Seraphine.7z
-    - name: Sync to Gitee
-      if: env.UPDATED == 'true'
-      env:
-        GITEE_OWNER: Zzaphkiel
-        GITEE_REPO: seraphine
-        GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}
-        GITEE_PASSWORD: ${{ secrets.GITEE_PASSWORD }}
-        GITEE_CLIENT_ID: ${{ secrets.GITEE_CLIENT_ID }}
-        GITEE_CLIENT_SECRET: ${{ secrets.GITEE_CLIENT_SECRET }}
-      run: |
-        python3 sync.py --tag "$VERSION"
